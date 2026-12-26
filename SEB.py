@@ -121,7 +121,7 @@ def seb_weighted_spark(G):
                 
             nEdge += 1
             
-        elif prev != nEdge:
+        else:
             mapid = 0
             for i in range(size):
                 setid = ds.find(i)
@@ -168,14 +168,12 @@ def seb_weighted_spark(G):
             if (nEdge >= nEdges):
                 break
 
-            current_weight += 1
+            #jump to the next weight present in the graph; weights need not be integers
+            current_weight = edges[nEdge][2]
             temp_matrix = np.zeros((mapid, mapid))
             vaux = []
             mapsets = mapaux.copy()
             mapaux = np.full(size, -1)
-
-        else:
-            current_weight += 1
 
     nx.set_edge_attributes(G, seb_values,'SEB')
     f.write("Total of Minimum Spanning Trees: 10^" + str(round(nmsts, 3)) + "\n")
@@ -234,7 +232,7 @@ def seb_weighted_mp(G):
                 
             nEdge += 1
             
-        elif prev != nEdge:
+        else:
             mapid = 0
             for i in range(size):
                 setid = ds.find(i)
@@ -284,14 +282,12 @@ def seb_weighted_mp(G):
             if (nEdge >= nEdges):
                 break
 
-            current_weight += 1
+            #jump to the next weight present in the graph; weights need not be integers
+            current_weight = edges[nEdge][2]
             temp_matrix = np.zeros((mapid, mapid))
             vaux = []
             mapsets = mapaux.copy()
             mapaux = np.full(size, -1)
-
-        else:
-            current_weight += 1
 
     nx.set_edge_attributes(G, seb_values,'SEB')
     f.write("Total of Minimum Spanning Trees: 10^" + str(round(nmsts, 3)) + "\n")
@@ -350,7 +346,7 @@ def seb_weighted(G):
                 
             nEdge += 1
             
-        elif prev != nEdge:
+        else:
             mapid = 0
             for i in range(size):
                 setid = ds.find(i)
@@ -395,14 +391,12 @@ def seb_weighted(G):
             if (nEdge >= nEdges):
                 break
 
-            current_weight += 1
+            #jump to the next weight present in the graph; weights need not be integers
+            current_weight = edges[nEdge][2]
             temp_matrix = np.zeros((mapid, mapid))
             vaux = []
             mapsets = mapaux.copy()
             mapaux = np.full(size, -1)
-
-        else:
-            current_weight += 1
 
     nx.set_edge_attributes(G, seb_values,'SEB')
     f.write("Total of Minimum Spanning Trees: 10^" + str(round(nmsts, 3)) + "\n")
